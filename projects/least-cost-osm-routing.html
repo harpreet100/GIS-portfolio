@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Multi-Criteria Least-Cost Path &amp; Offline OSM Routing | Harpreet Singh</title>
+    <meta
+        name="description"
+        content="Combining Safe Software FME CAD-to-GIS ETL, ArcGIS Pro Spatial Analyst least-cost path modeling, ModelBuilder, and offline OpenStreetMap Network Analyst routing."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="../index.html" class="logo">
+                HARPREET SINGH
+                <span class="logo-tagline">GIS &middot; SPATIAL AUTOMATION &middot; WEB-GIS</span>
+            </a>
+
+            <div class="nav-controls">
+                <nav aria-label="Primary navigation">
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../projects.html" class="active">Projects</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../index.html#skills">Capabilities</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                >
+                    &#9790; Dark
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="mobile-menu"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                >
+                    &#9776;
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="topo-bg" aria-hidden="true"></div>
+            <div class="container hero-animate">
+                <div class="eyebrow">Case Study &middot; FME, Spatial Analyst &amp; Network Analyst</div>
+                <h1>Multi-Criteria Least-Cost Path &amp; Offline OSM Network Analyst</h1>
+                <p>
+                    Automated FME CAD-to-GIS conversion, multi-criteria raster cost-surface corridor
+                    modeling in ArcGIS Pro Spatial Analyst, and an offline OpenStreetMap routing
+                    network built for multi-stop and operator route workflows.
+                </p>
+                <div class="project-tags" style="margin-top: 1.25rem;">
+                    <span class="tag">FME</span>
+                    <span class="tag">Spatial Analyst</span>
+                    <span class="tag">Network Analyst</span>
+                    <span class="tag">OpenStreetMap</span>
+                    <span class="tag">ModelBuilder</span>
+                    <span class="tag">Python</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container case-layout prose">
+                <div class="pipeline-grid">
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">01 / ETL</span>
+                        <h3>FME CAD-to-GIS</h3>
+                        <p>
+                            Converted CAD drawings into clean GIS layers and fixed mixed coordinate
+                            projections across infrastructure inputs.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">02 / Terrain</span>
+                        <h3>Cost-Surface Model</h3>
+                        <p>
+                            Built ModelBuilder and Spatial Analyst workflows combining slope, land cover,
+                            and hydrography rasters for least-cost corridors.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">03 / Routing</span>
+                        <h3>Offline OSM Network</h3>
+                        <p>
+                            Built a local ArcGIS Network Analyst dataset from OpenStreetMap roads for
+                            multi-stop routing without paid routing credits.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">04 / Automation</span>
+                        <h3>Route Reference Maps</h3>
+                        <p>
+                            Wrote Python scripts for Open Data Calgary shapefiles and GTFS feeds to
+                            create 50-meter route buffers and extract nearby signals and landmarks.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>1. Project Scope</h2>
+                <p>
+                    Infrastructure and transportation projects often need both off-road corridor analysis
+                    and road-network routing, starting from messy CAD files or open municipal data. This
+                    set of SAIT and independent workflows brings those steps together into repeatable FME,
+                    ModelBuilder, and Python processes.
+                </p>
+
+                <h2>2. Key Components</h2>
+                <ol>
+                    <li>
+                        <strong>FME CAD-to-GIS &amp; Projection Fixes:</strong> Built Safe Software FME
+                        workspaces to translate CAD drawings into structured GIS feature classes and
+                        reconcile coordinate system mismatches before running spatial analysis.
+                    </li>
+                    <li>
+                        <strong>Multi-Criteria Least-Cost Path:</strong> Configured ArcGIS Pro Spatial
+                        Analyst and ModelBuilder models to weight terrain slope, land cover, and
+                        hydrography rasters into a single cost surface for distance accumulation and
+                        optimal corridor routing, along with automated Township and Range grid extractions.
+                    </li>
+                    <li>
+                        <strong>Offline OSM Network Dataset:</strong> Prepared OpenStreetMap road data in
+                        ArcGIS Pro Network Analyst to run multi-stop routing locally without relying on
+                        online routing services.
+                    </li>
+                    <li>
+                        <strong>Transit Route Buffer Scripts:</strong> Wrote Python scripts using Open Data
+                        Calgary shapefiles and GTFS feeds to generate 50-meter route buffers and pull nearby
+                        traffic signals and landmarks onto operator reference maps.
+                    </li>
+                </ol>
+
+                <h2>3. Outcomes</h2>
+                <ul>
+                    <li>
+                        Standardized CAD-to-GIS conversion and projection alignment in FME instead of fixing
+                        layers manually in ArcGIS Pro.
+                    </li>
+                    <li>
+                        Created repeatable ModelBuilder and Spatial Analyst workflows that can be re-run
+                        when terrain weights or study boundaries change.
+                    </li>
+                    <li>
+                        Demonstrated full offline multi-stop routing with OpenStreetMap data alongside
+                        automated transit corridor mapping in Python.
+                    </li>
+                </ul>
+
+                <div class="hero-actions">
+                    <a href="../projects.html" class="btn btn-primary">&larr; Back to All Projects</a>
+                    <a href="./transit.html" class="btn btn-secondary">View Calgary Transit Case Study</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-row">
+            <span>&copy; <span data-year></span> Harpreet Singh</span>
+            <span class="mono">GIS &middot; Spatial Analysis &middot; Automation</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

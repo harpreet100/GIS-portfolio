@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Winter Transit Accessibility &amp; Snow-Clearing Risk | Harpreet Singh</title>
+    <meta
+        name="description"
+        content="Evaluating winter mobility risks at Calgary transit stops using 2024 LiDAR terrain slope, Census senior demographics, ArcGIS Dashboards, Experience Builder, StoryMaps, and Arcade."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="../index.html" class="logo">
+                HARPREET SINGH
+                <span class="logo-tagline">GIS &middot; SPATIAL AUTOMATION &middot; WEB-GIS</span>
+            </a>
+
+            <div class="nav-controls">
+                <nav aria-label="Primary navigation">
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../projects.html" class="active">Projects</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../index.html#skills">Capabilities</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                >
+                    &#9790; Dark
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="mobile-menu"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                >
+                    &#9776;
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="topo-bg" aria-hidden="true"></div>
+            <div class="container hero-animate">
+                <div class="eyebrow">Case Study &middot; LiDAR, Arcade &amp; Web GIS</div>
+                <h1>Winter Transit Accessibility &amp; Snow-Clearing Risk</h1>
+                <p>
+                    Combining 2024 LiDAR terrain slope with Census senior population data to flag
+                    Calgary bus stops with higher winter mobility risks, delivered through an
+                    interactive ArcGIS Dashboard, Experience Builder app, and StoryMap.
+                </p>
+                <div class="project-tags" style="margin-top: 1.25rem;">
+                    <span class="tag">2024 LiDAR</span>
+                    <span class="tag">ArcGIS Online</span>
+                    <span class="tag">Experience Builder</span>
+                    <span class="tag">ArcGIS Dashboards</span>
+                    <span class="tag">Arcade</span>
+                </div>
+                <div class="hero-actions" style="margin-top: 1.5rem;">
+                    <a
+                        href="https://storymaps.arcgis.com/stories/9c931069d8224195aa041d36ed248470"
+                        class="btn btn-primary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        StoryMap &#8599;
+                    </a>
+                    <a
+                        href="https://experience.arcgis.com/experience/3dfaf94176a14abc8fa4a48faa1abdf0"
+                        class="btn btn-secondary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Experience Builder App &#8599;
+                    </a>
+                    <a
+                        href="https://www.arcgis.com/apps/dashboards/edbfdba3545c4714812ed4eab66cdb67"
+                        class="btn btn-secondary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        ArcGIS Dashboard &#8599;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container case-layout prose">
+                <div class="pipeline-grid">
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">01 / Problem</span>
+                        <h3>Winter Stop Hazards</h3>
+                        <p>
+                            Steep terrain and uncleared snow create slip hazards around transit stops,
+                            especially in areas with more senior riders.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">02 / Terrain</span>
+                        <h3>LiDAR Slope Extraction</h3>
+                        <p>
+                            Derived slope from 2024 LiDAR elevation rasters and sampled terrain values
+                            directly to bus stop points.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">03 / Risk Model</span>
+                        <h3>Demographic Overlay</h3>
+                        <p>
+                            Joined bus stops with Census senior population density and calculated a
+                            composite winter risk index.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">04 / Web GIS</span>
+                        <h3>Dispatch Tools</h3>
+                        <p>
+                            Built an ArcGIS Dashboard, Experience Builder app, and StoryMap with custom
+                            Arcade expressions for filtering priority stops.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>1. Operational Context</h2>
+                <p>
+                    Having driven city transit buses in Calgary and Metro Vancouver, I have seen how
+                    steep grades and snow buildup around bus stops make winter boarding difficult,
+                    especially for seniors and riders with mobility aids. For this SAIT project, I built
+                    a spatial workflow to rank transit stops by winter accessibility risk so maintenance
+                    and dispatch teams can prioritize snow clearing where it matters most.
+                </p>
+
+                <h2>2. Spatial Workflow</h2>
+                <ol>
+                    <li>
+                        <strong>LiDAR Slope Derivation:</strong> Generated terrain slope rasters from 2024
+                        LiDAR elevation data in ArcGIS Pro, then used <code>Extract Values to Points</code>
+                        to attach local slope values to each transit stop.
+                    </li>
+                    <li>
+                        <strong>Demographic Spatial Join:</strong> Joined transit stop points to Census
+                        polygons containing senior population density so stops serving higher shares of
+                        older residents were weighted accordingly.
+                    </li>
+                    <li>
+                        <strong>Risk Index Calculation:</strong> Used <code>Calculate Field</code> to build
+                        a composite Risk Index combining local slope severity and senior population density.
+                    </li>
+                    <li>
+                        <strong>Interactive Web Apps:</strong> Published the scored stops to ArcGIS Online
+                        and built an
+                        <a
+                            href="https://www.arcgis.com/apps/dashboards/edbfdba3545c4714812ed4eab66cdb67"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >ArcGIS Dashboard</a>,
+                        an
+                        <a
+                            href="https://experience.arcgis.com/experience/3dfaf94176a14abc8fa4a48faa1abdf0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >Experience Builder app</a>,
+                        and an
+                        <a
+                            href="https://storymaps.arcgis.com/stories/9c931069d8224195aa041d36ed248470"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >Esri StoryMap</a>
+                        using custom Arcade expressions for dynamic labels, popups, and priority filtering.
+                    </li>
+                </ol>
+
+                <h2>3. Practical Value</h2>
+                <ul>
+                    <li>
+                        Turns raw LiDAR elevation and Census tables into an easy-to-read priority list for
+                        winter snow-clearing crews and dispatchers.
+                    </li>
+                    <li>
+                        Custom Arcade expressions keep symbology and popup risk categories readable without
+                        needing to export static spreadsheets after every storm.
+                    </li>
+                    <li>
+                        Pairing a StoryMap with an interactive Dashboard works for both non-technical
+                        stakeholders and operations staff who want to filter specific routes or areas.
+                    </li>
+                </ul>
+
+                <div class="hero-actions">
+                    <a href="../projects.html" class="btn btn-primary">&larr; Back to All Projects</a>
+                    <a href="../index.html#interactive-map" class="btn btn-secondary">
+                        View Interactive Web-GIS Demo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-row">
+            <span>&copy; <span data-year></span> Harpreet Singh</span>
+            <span class="mono">GIS &middot; Spatial Analysis &middot; Automation</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

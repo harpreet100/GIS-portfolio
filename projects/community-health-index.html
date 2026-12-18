@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community Health Index (CHI) Spatial Database | Harpreet Singh</title>
+    <meta
+        name="description"
+        content="Normalized 3NF relational spatial database in PostgreSQL/PostGIS, MS Access, and ArcGIS Pro aggregating transit stops, crime counts, and property values into a weighted Community Health Index."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="../index.html" class="logo">
+                HARPREET SINGH
+                <span class="logo-tagline">GIS &middot; SPATIAL AUTOMATION &middot; WEB-GIS</span>
+            </a>
+
+            <div class="nav-controls">
+                <nav aria-label="Primary navigation">
+                    <ul class="nav-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../projects.html" class="active">Projects</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../index.html#skills">Capabilities</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                >
+                    &#9790; Dark
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="mobile-menu"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                >
+                    &#9776;
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="topo-bg" aria-hidden="true"></div>
+            <div class="container hero-animate">
+                <div class="eyebrow">Case Study &middot; Spatial Databases &amp; SQL</div>
+                <h1>Community Health Index (CHI) Spatial Database</h1>
+                <p>
+                    Normalized 3NF relational spatial database built in PostgreSQL/PostGIS, MS Access,
+                    and ArcGIS Pro to combine transit access, crime counts, and property values across
+                    community boundaries.
+                </p>
+                <div class="project-tags" style="margin-top: 1.25rem;">
+                    <span class="tag">PostgreSQL / PostGIS</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">3NF Design</span>
+                    <span class="tag">MS Access</span>
+                    <span class="tag">ArcGIS Pro</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container case-layout prose">
+                <div class="pipeline-grid">
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">01 / Problem</span>
+                        <h3>Fragmented Sources</h3>
+                        <p>
+                            Community indicators came from separate municipal and census tables with
+                            inconsistent keys and duplicate records.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">02 / Schema</span>
+                        <h3>3NF Normalization</h3>
+                        <p>
+                            Designed normalized tables in PostgreSQL/PostGIS and MS Access with primary
+                            and foreign keys plus SQL validation rules.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">03 / Spatial Join</span>
+                        <h3>Boundary Aggregation</h3>
+                        <p>
+                            Used spatial joins in ArcGIS Pro to aggregate transit stops, crime counts,
+                            and property values by community polygon.
+                        </p>
+                    </div>
+                    <div class="pipeline-step" data-reveal>
+                        <span class="pipeline-step-num">04 / Result</span>
+                        <h3>Weighted CHI Score</h3>
+                        <p>
+                            Produced a clean, repeatable database table and thematic map showing
+                            composite Community Health Index scores.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>1. Project Goal</h2>
+                <p>
+                    For this SAIT project, I wanted to bring several different municipal datasets into one
+                    clean spatial database so community health indicators could be compared reliably across
+                    neighbourhoods. The source files included transit stops, crime statistics, property
+                    values, and community boundary polygons. Working with them as flat spreadsheets made
+                    it easy to introduce duplicate rows and mismatched community IDs.
+                </p>
+
+                <h2>2. Database Design &amp; Workflow</h2>
+                <ol>
+                    <li>
+                        <strong>Data Cleaning:</strong> Standardized community codes, checked for null or
+                        duplicate records in Excel and SQL, and aligned all spatial layers to a common
+                        coordinate system before loading.
+                    </li>
+                    <li>
+                        <strong>3NF Relational Structure:</strong> Built a Third Normal Form (3NF) schema
+                        in PostgreSQL/PostGIS and MS Access, separating community geometries from tabular
+                        indicator tables linked by primary and foreign keys.
+                    </li>
+                    <li>
+                        <strong>Validation Rules:</strong> Added SQL constraints and validation checks to
+                        block duplicate entries and keep attribute types consistent across updates.
+                    </li>
+                    <li>
+                        <strong>Spatial Aggregation &amp; Scoring:</strong> Ran spatial joins in ArcGIS Pro
+                        to summarize transit stop counts, crime incidents, and property values within each
+                        community boundary, then calculated a weighted Community Health Index score.
+                    </li>
+                </ol>
+
+                <h2>3. Key Takeaways</h2>
+                <ul>
+                    <li>
+                        Moving from flat files to a 3NF PostgreSQL/PostGIS schema prevented duplicate records
+                        and made SQL queries across multiple indicators straightforward.
+                    </li>
+                    <li>
+                        Connecting the normalized tables back to ArcGIS Pro allowed quick thematic mapping
+                        of composite CHI scores without rebuilding joins from scratch.
+                    </li>
+                    <li>
+                        Separating geometry storage from indicator records kept the database easy to update
+                        when newer census or municipal data becomes available.
+                    </li>
+                </ul>
+
+                <div class="hero-actions">
+                    <a href="../projects.html" class="btn btn-primary">&larr; Back to All Projects</a>
+                    <a href="../index.html#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-row">
+            <span>&copy; <span data-year></span> Harpreet Singh</span>
+            <span class="mono">GIS &middot; Spatial Analysis &middot; Automation</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
